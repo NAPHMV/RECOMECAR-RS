@@ -5,11 +5,11 @@ ausentes_facilit_baseline_vars <- data_dictionary |>
     df |> select(inclu_facilit_1:exclu_facilit_3) |> names(),
     df |> select(assinou_tcle_facilitador:upload_tcle_facilitador) |> names(),
     "envio_survey_dados_pesso",
-    # Dados de Base -------------------------------------------------
+    ## Dados de Base -------------------------------------------------
     df |> select(id_facilitador, email_facilitador) |> names(),
-    # Dados sociodemográficos ---------------------------------------
+    ## Dados sociodemográficos ---------------------------------------
     df |> select(confirm_id_facilitador:tel_cont_facilitador) |> names(),
-    # Experiência nas Enchentes ---------------------------------------
+    ## Experiência nas Enchentes ---------------------------------------
     df |> select(trab_volunt_facilitador:isolado_facilitador) |> names()
   )) |>
   pull(field_name)
@@ -52,9 +52,10 @@ ausentes_facilit_baseline_condicoes <- list(
 ausentes_facilit_baseline_escopo <- c(
   setNames(
     rep(
-      list(interv_s4_realiz_ids), 
+      list(seg_facilit_3m_realiz_ids), 
       length(
         ausentes_facilit_baseline_vars[!ausentes_facilit_baseline_vars %in% "escalas_auto_gravacao_confirma"])), 
     ausentes_facilit_baseline_vars[!ausentes_interv_s4_vars %in% "escalas_auto_gravacao_confirma"]
   )
 )
+

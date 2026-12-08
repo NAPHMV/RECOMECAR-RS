@@ -249,6 +249,10 @@ facilit_seg_andamento_consent <- googlesheets4::read_sheet("https://docs.google.
   select(ID, Consentimento = `Data TCLE`, Baseline) |>
   mutate(
     ID            = as.character(ID),
+    Consentimento = if_else(
+      Consentimento %in% "Não consentiu",
+      NA, Consentimento
+    ),
     Consentimento = as.Date(Consentimento)
   ) |>
   right_join(
@@ -344,7 +348,15 @@ facilit_sairam_ids <- facilit_seg_andamento_resumo |>
   distinct(ID) |>
   pull()
 
-# Finalizaram ======================================================================
+# Realizados ======================================================================
+facilit_baseline_realiz_ids <- df |>
+  filter(
+    redcap_event_name %in% "Baseline (Arm 2: Facilitadores)" &
+      experincia_nas_enchentes_complete == "Complete"
+  ) |>
+  distinct(record_id) |>
+  pull()
+
 facilit_12m_realiz_ids <- df |>
   filter(
     redcap_event_name %in% "Seguimento 12m (Arm 2: Facilitadores)" &
