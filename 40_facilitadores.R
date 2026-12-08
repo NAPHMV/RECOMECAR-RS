@@ -245,15 +245,18 @@ facilit_atend_n_dt <- make_dt(
 #       select(ID, Baseline),
 #     by = "ID"
 #   )
-facilit_seg_andamento_consent <- googlesheets4::read_sheet("https://docs.google.com/spreadsheets/d/1MJaDZM8KAWofWWtFC7TvvlgBtY7vmOGq8X2ZM-lLCLg/edit?gid=0#gid=0") |>
+facilit_seg_andamento_consent <- googlesheets4::read_sheet(
+  "https://docs.google.com/spreadsheets/d/1MJaDZM8KAWofWWtFC7TvvlgBtY7vmOGq8X2ZM-lLCLg/edit?gid=0#gid=0"
+) |>
+  as_tibble() |>
   select(ID, Consentimento = `Data TCLE`, Baseline) |>
   mutate(
     ID            = as.character(ID),
-    Consentimento = if_else(
-      grepl("Não consentiu", str_trim(Consentimento)),
-      NA, Consentimento
-    ),
-    Consentimento = as.Date(Consentimento)
+    Consentiu = !map_lgl(Consentimento, ~ is.character(.x) && .x == "Não consentiu"),
+    Consentimento = map_vec(
+      Consentimento,
+      ~ if (inherits(.x, "POSIXct")) as.Date(.x) else as.Date(NA)
+    )
   ) |>
   right_join(
     df |>
