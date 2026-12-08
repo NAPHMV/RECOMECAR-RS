@@ -250,7 +250,7 @@ facilit_seg_andamento_consent <- googlesheets4::read_sheet("https://docs.google.
   mutate(
     ID            = as.character(ID),
     Consentimento = if_else(
-      Consentimento %in% "Não consentiu",
+      grepl("Não consentiu", str_trim(Consentimento)),
       NA, Consentimento
     ),
     Consentimento = as.Date(Consentimento)
